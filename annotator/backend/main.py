@@ -8,8 +8,10 @@ import json
 import io
 
 from database import get_connection, init_db
+from routers.quality import router as quality_router
 
 app = FastAPI(title="RLHF Annotation Tool")
+app.include_router(quality_router)
 
 app.add_middleware(
     CORSMiddleware,

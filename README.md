@@ -90,6 +90,40 @@ python -m src.pipeline --split train --max_samples 5000
 
 <img width="535" height="971" alt="Screenshot 2026-05-29 at 3 00 13 PM" src="https://github.com/user-attachments/assets/8bf659b9-b999-48d8-a0b7-f9eab057f851" />
 
+## Quality Dashboard
+
+The Quality Dashboard monitors labeler performance using metrics computed from the annotation database. It helps identify annotators whose labeling patterns deviate significantly from the group.
+
+### Metrics
+
+- **Agreement Rate** — Fraction of tasks where a labeler agreed with the majority vote (only computed for tasks with multiple annotations)
+- **Cohen's Kappa** — Measures agreement beyond chance: `(Po - Pe) / (1 - Pe)`, where Po is observed agreement and Pe is expected agreement by random chance
+- **Positive Rate** — Fraction of tasks where the labeler chose response A / "preferred"
+- **Z-Score** — How many standard deviations a labeler's kappa is from the group mean
+
+### Anomaly Detection
+
+A labeler is flagged as anomalous if any of these conditions hold:
+- |z-score| > 2.0 (kappa far from the mean)
+- Positive rate > 85% (always picks A)
+- Positive rate < 15% (always picks B)
+
+### Usage
+
+1. Navigate to `/quality` in the frontend (or click the "Quality" button in the annotation nav)
+2. Click **Recompute Metrics** to calculate/refresh quality scores from the latest annotations
+3. Click any labeler row to see their detail page with metric history and recent annotations
+4. Visit `/quality/anomalies` to see only flagged labelers
+
+To seed test data with intentional anomalies:
+
+```bash
+cd annotator/backend
+python seed_quality.py
+```
+
+The dashboard reads from the same SQLite database as the annotation UI — no data duplication.
+
 ## Testing
 
 ```bash

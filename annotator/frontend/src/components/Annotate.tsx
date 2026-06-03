@@ -7,6 +7,7 @@ interface Props {
   annotatorId: string;
   onShowStats: () => void;
   onLogout: () => void;
+  onShowQuality?: () => void;
 }
 
 interface Result {
@@ -15,7 +16,7 @@ interface Result {
   showAAsA: boolean;
 }
 
-export default function Annotate({ annotatorId, onShowStats, onLogout }: Props) {
+export default function Annotate({ annotatorId, onShowStats, onLogout, onShowQuality }: Props) {
   const [pairs, setPairs] = useState<PromptPair[]>([]);
   const [results, setResults] = useState<(Result | null)[]>([]);
   const [index, setIndex] = useState(0);
@@ -187,6 +188,7 @@ export default function Annotate({ annotatorId, onShowStats, onLogout }: Props) 
         <span className={styles.annotator}>Annotator: {annotatorId}</span>
         <div className={styles.nav}>
           <button className={styles.navButton} onClick={onShowStats}>Stats</button>
+          {onShowQuality && <button className={styles.navButton} onClick={onShowQuality}>Quality</button>}
           <button className={styles.navButton} onClick={onLogout}>Logout</button>
         </div>
       </div>
