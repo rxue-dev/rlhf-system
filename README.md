@@ -123,6 +123,8 @@ python seed_quality.py
 ```
 
 The dashboard reads from the same SQLite database as the annotation UI — no data duplication.
+<img width="1118" height="960" alt="Screenshot 2026-06-03 at 3 41 34 PM" src="https://github.com/user-attachments/assets/1b9485db-7465-47ac-aa17-7c0655948413" />
+
 
 ## Testing
 
