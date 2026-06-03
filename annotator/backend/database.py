@@ -38,6 +38,21 @@ def init_db() -> None:
 
         CREATE INDEX IF NOT EXISTS idx_annotations_pair_id ON annotations(pair_id);
         CREATE INDEX IF NOT EXISTS idx_annotations_annotator_id ON annotations(annotator_id);
+
+        CREATE TABLE IF NOT EXISTS quality_metrics (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            labeler_id TEXT NOT NULL,
+            computed_at TEXT NOT NULL,
+            total_annotations INTEGER NOT NULL,
+            agreement_rate REAL NOT NULL,
+            cohens_kappa REAL NOT NULL,
+            positive_rate REAL NOT NULL,
+            z_score REAL NOT NULL,
+            is_anomalous INTEGER NOT NULL DEFAULT 0,
+            anomaly_reason TEXT
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_quality_metrics_labeler_id ON quality_metrics(labeler_id);
     """)
     conn.commit()
 
